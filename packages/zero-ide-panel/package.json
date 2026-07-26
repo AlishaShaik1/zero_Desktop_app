@@ -1,0 +1,16 @@
+{
+  "name": "zero-ide-panel",
+  "version": "1.0.0",
+  "description": "Zero IDE Agent Panel UI",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w"
+  },
+  "dependencies": {
+    "@cline/agent-sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

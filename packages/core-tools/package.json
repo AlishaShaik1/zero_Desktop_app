@@ -1,0 +1,19 @@
+{
+  "name": "@zero-ide/core-tools",
+  "version": "1.0.0",
+  "description": "Standalone MCP tools for Zero Planner",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "node test/patch-eval.js"
+  },
+  "dependencies": {
+    "diff": "^5.2.0",
+    "typescript": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/diff": "^5.2.0",
+    "@types/node": "^20.0.0"
+  }
+}

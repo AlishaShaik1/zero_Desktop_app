@@ -1,0 +1,17 @@
+FROM ./gguf/ornith-9b-Q4_K_M.gguf
+
+# Ornith inherits Qwen 3.5 ChatML format with <think> reasoning blocks
+# and <tool_call> blocks for agent actions.
+TEMPLATE """{{ if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+<think>
+"""
+
+PARAMETER temperature 0.6
+PARAMETER top_p 0.95
+PARAMETER top_k 20
+PARAMETER num_ctx 32768
+PARAMETER stop "<|im_end|>"

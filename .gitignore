@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+**/node_modules/
+venv/
+**/venv/
+__pycache__/
+/**/__pycache__/
+*.pyc
+
+# AI Models & Native Binaries (Downloaded on setup)
+models/gguf/*.gguf
+bin/llama-cpp/
+*.zip
+*.tar.gz
+*.exe
+
+# Logs & Temporary Files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+
+# Environment & Private Configs
+.env
+.env.local
+.zero-device-bridge.json
+
+# Build Outputs
+dist/
+build/
+zero-ide/src/
+zero-ide/out/
+zero-ide/jq.exe

@@ -1,0 +1,21 @@
+{
+    "name": "zero-theme",
+    "displayName": "Zero Light",
+    "description": "Zero Light theme for Zero IDE",
+    "version": "1.0.0",
+    "engines": {
+        "vscode": "^1.90.0"
+    },
+    "categories": [
+        "Themes"
+    ],
+    "contributes": {
+        "themes": [
+            {
+                "label": "Zero Light",
+                "uiTheme": "vs",
+                "path": "./themes/zero-light-color-theme.json"
+            }
+        ]
+    }
+}

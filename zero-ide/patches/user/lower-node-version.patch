@@ -1,0 +1,6 @@
+diff --git a/.nvmrc b/.nvmrc
+--- a/.nvmrc
++++ b/.nvmrc
+@@ -1 +1 @@
+-24.15.0
++24.6.0

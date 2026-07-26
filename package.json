@@ -1,0 +1,29 @@
+{
+    "name": "zero-cowork",
+    "version": "1.0.0",
+    "description": "Zero Cowork — one planner, full OS-level agentic capability",
+    "private": true,
+    "workspaces": [
+        "packages/planner-core",
+        "packages/mcp-tools",
+        "packages/core-tools",
+        "packages/zero-core",
+        "packages/mcp-tools/email-tool",
+        "packages/mcp-tools/desktop-tool",
+        "packages/mcp-tools/browser-tool"
+    ],
+    "scripts": {
+        "install:all": "npm install && pip install -r packages/mcp-tools/browser-tool/python/requirements.txt && pip install -r packages/mcp-tools/desktop-tool/python/requirements.txt && npx playwright install chromium",
+        "start:browser-worker": "cd packages/mcp-tools/browser-tool/python && python browser_worker.py",
+        "start:desktop-worker": "cd packages/mcp-tools/desktop-tool/python && python desktop_worker.py",
+        "start:zero-core": "cd packages/zero-core && npm run dev",
+        "download:model": "powershell -File config/download-model.ps1",
+        "eval": "cd eval && npx ts-node run-eval.ts"
+    },
+    "devDependencies": {
+        "@types/node": "^20.10.0",
+        "ts-node": "^10.9.1",
+        "tsx": "^4.23.1",
+        "typescript": "^5.3.2"
+    }
+}

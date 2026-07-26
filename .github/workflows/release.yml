@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: yarn
+
+      - name: Build Windows
+        if: matrix.os == 'windows-latest'
+        run: yarn gulp vscode-win32-x64
+        env:
+          WINDOWS_CERT: ${{ secrets.WINDOWS_CERT }}
+
+      - name: Build macOS
+        if: matrix.os == 'macos-latest'
+        run: yarn gulp vscode-darwin-arm64
+        env:
+          APPLE_DEVELOPER_ID: ${{ secrets.APPLE_DEVELOPER_ID }}
+          APPLE_DEVELOPER_APP_PASSWORD: ${{ secrets.APPLE_DEVELOPER_APP_PASSWORD }}
+
+      - name: Build Linux
+        if: matrix.os == 'ubuntu-latest'
+        run: yarn gulp vscode-linux-x64
+
+      - name: Release Note Generation
+        run: git log --oneline > release_notes.txt
+
+      - name: Upload Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            *.exe
+            *.dmg
+            *.AppImage
+            *.deb
+          body_path: release_notes.txt
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
